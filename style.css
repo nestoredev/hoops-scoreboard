@@ -1,0 +1,126 @@
+:root {
+    --neon-red: #ff003c;
+    --neon-blue: #00f3ff;
+    --neon-yellow: #fcee0a;
+    --bg-color: #111;
+    --glass-color: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    background-color: #000;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.cabinet {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    border: 4px solid #333;
+    background: radial-gradient(circle, #222 0%, #000 90%);
+    box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1.glow {
+    color: var(--neon-red);
+    text-shadow: 0 0 10px var(--neon-red), 0 0 20px var(--neon-red);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.scoreboard-container {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    padding-bottom: 15px;
+    text-align: center;
+    border-bottom: 1px solid #333;
+}
+
+td {
+    color: var(--neon-yellow);
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 10px 0;
+    font-family: 'Orbitron', monospace; /* Digital look */
+    letter-spacing: 2px;
+}
+
+/* Rank needs to be less bright */
+td:first-child {
+    color: #fff;
+    opacity: 0.7;
+    font-size: 1rem;
+}
+
+.controls {
+    width: 100%;
+    text-align: center;
+    border-top: 2px dashed #444;
+    padding-top: 20px;
+}
+
+.controls h2 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+input {
+    background: #000;
+    border: 2px solid var(--neon-red);
+    color: var(--neon-red);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    padding: 10px;
+    width: 80px;
+    text-align: center;
+    text-transform: uppercase;
+    margin: 5px;
+    outline: none;
+}
+
+input:focus {
+    box-shadow: 0 0 10px var(--neon-red);
+}
+
+button {
+    background: var(--neon-red);
+    color: black;
+    border: none;
+    font-family: 'Press Start 2P', cursive;
+    padding: 15px 20px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.1s;
+}
+
+button:active {
+    transform: scale(0.95);
+}
