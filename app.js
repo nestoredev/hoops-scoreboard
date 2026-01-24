@@ -65,7 +65,7 @@ onSnapshot(q, (snapshot) => {
 
 // 2. Handle Delete
 async function handleDelete(e) {
-    const id = e.target.getAttribute("data-id");
+    const id = e.currentTarget.getAttribute("data-id");
     if(confirm("Delete this score?")) {
         try {
             await deleteDoc(doc(db, "highscores", id));
