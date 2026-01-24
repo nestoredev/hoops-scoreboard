@@ -17,20 +17,20 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const scoresCol = collection(db, "highscores");
 
-// 1. Listen for Realtime Updates
+// 3. MAIN LOGIC
 const q = query(scoresCol, orderBy("score", "desc"), limit(10));
 const tableBody = document.getElementById("leaderboard-body");
 
+// Listen for updates
 onSnapshot(q, (snapshot) => {
-    tableBody.innerHTML = ""; // Clear list
+    tableBody.innerHTML = "";
     let rank = 1;
 
     snapshot.forEach((documentSnapshot) => {
         const data = documentSnapshot.data();
-        const docId = documentSnapshot.id; // We need this ID to delete it later
+        const docId = documentSnapshot.id; 
 
         const row = document.createElement("tr");
-        
         row.innerHTML = `
             <td class="rank-cell">${rank}</td>
             <td class="name-cell">${data.name}</td>
@@ -39,12 +39,11 @@ onSnapshot(q, (snapshot) => {
                 <button class="delete-btn" data-id="${docId}">✕</button>
             </td>
         `;
-
         tableBody.appendChild(row);
         rank++;
     });
 
-    // Fill empty slots (Optional visual polish)
+    // Fill empty spots
     while(rank <= 10) {
         const emptyRow = document.createElement("tr");
         emptyRow.innerHTML = `
@@ -57,26 +56,35 @@ onSnapshot(q, (snapshot) => {
         rank++;
     }
 
-    // Attach click listeners to all new delete buttons
+    // Attach delete listeners
     document.querySelectorAll(".delete-btn").forEach(btn => {
         btn.addEventListener("click", handleDelete);
     });
 });
 
-// 2. Handle Delete
+// 4. HANDLE DELETE
 async function handleDelete(e) {
+    // "currentTarget" is safer than "target"
     const id = e.currentTarget.getAttribute("data-id");
-    if(confirm("Delete this score?")) {
+    
+    if(!id) {
+        alert("Error: No ID found for this score.");
+        return;
+    }
+
+    if(confirm("Are you sure you want to delete this score?")) {
         try {
             await deleteDoc(doc(db, "highscores", id));
+            // No alert needed on success; the board will just update automatically
         } catch(error) {
             console.error("Error removing:", error);
-            alert("Could not delete. Check console.");
+            // THIS WILL TELL US THE REAL PROBLEM
+            alert("Delete Failed: " + error.message); 
         }
     }
 }
 
-// 3. Handle Add Score
+// 5. HANDLE ADD SCORE
 const form = document.getElementById("score-form");
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -97,6 +105,6 @@ form.addEventListener("submit", async (e) => {
         nameInput.value = "";
         scoreInput.value = "";
     } catch (e) {
-        console.error("Error adding:", e);
+        alert("Add Failed: " + e.message);
     }
 });
