@@ -4,12 +4,12 @@ import { getFirestore, collection, query, orderBy, limit, addDoc, onSnapshot } f
 
 // TODO: Replace the following with your app's Firebase project configuration
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAtTb5xTNfzJS1lkc-lwtq2aTa0KvFJtPE",
+  authDomain: "hoops-scoreboard-62f52.firebaseapp.com",
+  projectId: "hoops-scoreboard-62f52",
+  storageBucket: "hoops-scoreboard-62f52.firebasestorage.app",
+  messagingSenderId: "995380557125",
+  appId: "1:995380557125:web:dc49b200b609a924a83a2c"
 };
 
 // Initialize Firebase
