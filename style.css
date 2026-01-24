@@ -158,36 +158,83 @@ button[type="submit"]:hover {
     box-shadow: 0 0 15px white;
 }
 
-/* --- MOBILE ADJUSTMENTS --- */
+/* --- MOBILE ADJUSTMENTS (FIT TO SCREEN) --- */
 @media (max-width: 600px) {
-    /* 1. Shrink the main container padding to give text more room */
+    body {
+        /* Align to top so it fits snugly */
+        align-items: flex-start;
+        padding-top: 10px;
+        /* Prevent background scroll if possible */
+        overflow-y: hidden; 
+        height: 100vh;
+    }
+
     .cabinet {
         padding: 10px;
-        max-width: 95%; /* Ensure it doesn't touch edges */
+        max-width: 95%;
+        border-width: 3px; /* Thinner border to save space */
+        /* Ensure the cabinet fits within the viewport height */
+        max-height: 98vh; 
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
     }
 
-    /* 2. Resize the Title Text */
+    /* 1. Tighter Title */
     h1.title {
-        font-size: 1.5rem; /* Much smaller than the 2.5rem desktop size */
-        letter-spacing: 1px; /* Tighter letters */
-        white-space: nowrap; /* Forces it to stay on one line */
+        font-size: 1.4rem;
+        margin-bottom: 5px; /* Less gap below title */
+        white-space: nowrap;
     }
 
-    /* 3. Resize the Basketballs */
     .bball {
         font-size: 1.2rem;
-        margin: 0 4px; /* Move them closer to the text */
     }
-    
-    /* 4. Adjust Table Layout for Mobile */
+
+    /* 2. Compact Scoreboard Box */
+    .scoreboard-container {
+        margin-bottom: 5px; /* Less gap below scores */
+        padding: 5px;
+        flex-grow: 1; /* Let the table take available space */
+        display: flex;
+        align-items: center; /* Center table vertically inside box */
+    }
+
+    table {
+        border-spacing: 0 2px; /* Tiny gap between rows (was 10px) */
+    }
+
+    th {
+        font-size: 0.7rem;
+        padding-bottom: 5px;
+    }
+
+    /* 3. Smaller, Tighter Rows */
     td {
-        font-size: 1.2rem; /* Slightly smaller numbers */
-        padding: 4px 0;
+        font-size: 1.1rem; /* Smaller numbers */
+        padding: 2px 0;    /* Drastically reduced vertical padding */
     }
-    
-    /* 5. Make the input area easier to tap */
+
+    /* 4. Compact Controls at Bottom */
+    .controls {
+        padding-top: 10px;
+    }
+
+    .controls h2 {
+        margin-bottom: 5px;
+        font-size: 0.7rem;
+    }
+
     input {
-        width: 60px;
-        font-size: 1.2rem;
+        width: 50px;
+        font-size: 1.1rem;
+        padding: 4px;
+        margin: 0 2px;
+    }
+
+    button[type="submit"] {
+        padding: 6px 10px;
+        font-size: 0.7rem;
+        margin-top: 0;
     }
 }
