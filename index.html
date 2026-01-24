@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoops High Score</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="cabinet">
+        <header>
+            <h1 class="glow">HIGH SCORES</h1>
+        </header>
+
+        <div class="scoreboard-container">
+            <table id="score-table">
+                <thead>
+                    <tr>
+                        <th>RANK</th>
+                        <th>NAME</th>
+                        <th>SCORE</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboard-body">
+                    <tr><td colspan="3">LOADING...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="controls">
+            <h2>NEW RECORD?</h2>
+            <form id="score-form">
+                <input type="text" id="username" placeholder="AAA" maxlength="3" required autocomplete="off">
+                <input type="number" id="userscore" placeholder="000" required min="1" max="999">
+                <button type="submit">ENTER</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
