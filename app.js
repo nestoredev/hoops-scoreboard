@@ -1,6 +1,6 @@
 // !!! IMPORTANT: DO NOT DELETE OR CHANGE THIS FIRST LINE !!!
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getFirestore, collection, query, orderBy, limit, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { getFirestore, collection, query, orderBy, limit, addDoc, onSnapshot, doc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
 // TODO: Replace the following with your app's Firebase project configuration
 const firebaseConfig = {
@@ -35,9 +35,7 @@ onSnapshot(q, (snapshot) => {
             <td class="rank-cell">${rank}</td>
             <td class="name-cell">${data.name}</td>
             <td class="score-cell">${data.score}</td>
-            <td style="text-align: center;">
-                <button class="delete-btn" data-id="${docId}">✕</button>
-            </td>
+            <td></td>
         `;
         tableBody.appendChild(row);
         rank++;
@@ -55,34 +53,7 @@ onSnapshot(q, (snapshot) => {
         tableBody.appendChild(emptyRow);
         rank++;
     }
-
-    // Attach delete listeners
-    document.querySelectorAll(".delete-btn").forEach(btn => {
-        btn.addEventListener("click", handleDelete);
-    });
 });
-
-// 4. HANDLE DELETE
-async function handleDelete(e) {
-    // "currentTarget" is safer than "target"
-    const id = e.currentTarget.getAttribute("data-id");
-    
-    if(!id) {
-        alert("Error: No ID found for this score.");
-        return;
-    }
-
-    if(confirm("Are you sure you want to delete this score?")) {
-        try {
-            await deleteDoc(doc(db, "highscores", id));
-            // No alert needed on success; the board will just update automatically
-        } catch(error) {
-            console.error("Error removing:", error);
-            // THIS WILL TELL US THE REAL PROBLEM
-            alert("Delete Failed: " + error.message); 
-        }
-    }
-}
 
 // 5. HANDLE ADD SCORE
 const form = document.getElementById("score-form");
